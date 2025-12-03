@@ -1,0 +1,9 @@
+{
+    "Groceries": [
+        { "Name": "Milk", "Quantity": "2 Liters", "Purchased": false },
+        { "Name": "Bread", "Quantity": "1 Pack", "Purchased": true },
+        { "Name": "Eggs", "Quantity": "12 Pieces", "Purchased": false },
+        { "Name": "Sugar", "Quantity": "1 Kilo", "Purchased": true },
+        { "Name": "Oil", "Quantity": "5 Litres", "Purchased": false }
+    ]
+}   

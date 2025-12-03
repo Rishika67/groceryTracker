@@ -1,0 +1,70 @@
+<mvc:View controllerName="app.project1.controller.Grocery"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+    <content>
+      <VBox class="sapUiSmallMargin">
+ 
+        <Button
+          text="Add Grocery"
+          icon="sap-icon://add"
+          press=".onAddPress"
+          class="sapUiSmallMarginBottom" />
+ 
+        <Table items="{GroceriesModel>/Groceries}">
+          <columns>
+            <Column><Text text="Item" /></Column>
+            <Column><Text text="Quantity" /></Column>
+            <Column><Text text="Status" /></Column>
+            <Column></Column>
+            <Column></Column>
+          </columns>
+ 
+          <items>
+            <ColumnListItem>
+              <cells>
+                <Text text="{GroceriesModel>Name}" />
+                <Text text="{GroceriesModel>Quantity}" />
+                <ToggleButton
+                  text="{= ${GroceriesModel>Purchased} ? 'Purchased' : 'Not Purchased'}"
+                  pressed="{GroceriesModel>Purchased}"
+                  type="{= ${GroceriesModel>Purchased} ? 'Accept' : 'Reject'}"
+                  press=".onTogglePurchased" />
+
+                  <Button
+                        icon="sap-icon://edit"
+                        press=".onEditItem"
+                        tooltip="Edit Item" />
+
+                <Button
+                        icon="sap-icon://delete"
+                        press=".onDeleteItem"
+                        tooltip="Delete Item"/>
+
+                  
+
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+   </VBox>
+    </content>
+    </Page>
+  
+  <Dialog id="addDialog" title="Add Grocery Item">
+    <VBox class="sapUiSmallMargin">
+      <Label text="Item Name" />
+      <Input id="inpName" />
+      <Label text="Quantity" />
+      <Input id="inpQty" />
+    </VBox>
+
+    <beginButton>
+      <Button text="Add" press=".onAddConfirm" />
+    </beginButton>
+    
+    <endButton>
+      <Button text="Cancel" press=".onCancelAdd" />
+    </endButton>
+  </Dialog>
+ </mvc:View>
